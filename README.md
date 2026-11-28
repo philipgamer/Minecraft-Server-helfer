@@ -18,9 +18,11 @@ Feedback ist immer willkommen. :)
 👉 [Hier geht's zu den häufigen Fragen (FAQ)](FAQ.md)
 
 ---
-## 💻 Entwickelt mit
-
-* **C# / .NET** - Für die Logik und das UI
+### 💻 Entwickelt mit
+* **C# / .NET** - Für die Logik und die Server-Interaktion
+* **WPF (Windows Presentation Foundation)** - Für das moderne, flexible UI
+* **WPF-UI (Fluent Design)** - Für die schicken, abgerundeten Steuerelemente
+* **PaperMC Fill API (v3)** - Für das dynamische Laden der Server-Versionen
 * **Visual Studio 2022** - Die Schmiede des Codes
 
 ---
