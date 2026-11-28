@@ -1,0 +1,114 @@
+﻿<ui:FluentWindow x:Class="MinecraftServerHelferWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="Minecraft Server Helfer" Height="640" Width="500"
+        WindowStartupLocation="CenterScreen"
+        ExtendsContentIntoTitleBar="True"
+        WindowBackdropType="None" 
+        Background="#1A1A1A">
+
+    <Grid>
+        <!-- Hintergrund-Textur mit Overlay -->
+        <Grid.Background>
+            <ImageBrush ImageSource="pack://application:,,,/dirt.png" Stretch="UniformToFill" Opacity="0.3"/>
+        </Grid.Background>
+        <Border Background="#99000000"/>
+        <!-- Abdunklung, damit der Text lesbar bleibt -->
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Titelzeile (Launcher-Style) -->
+            <ui:TitleBar Grid.Row="0" Background="#E6111111" Foreground="White" ShowMaximize="False" Title="Minecraft Server Helfer"/>
+
+            <!-- Hauptinhalt -->
+            <Grid Grid.Row="1" Margin="30,20,30,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Linke Seite: Branding (Optional, hier als Header genutzt) -->
+                <StackPanel Grid.Column="0" Margin="0,0,0,15">
+                    <TextBlock Text="MINECRAFT" FontSize="16" Foreground="#3C8527" 
+           FontFamily="./Minecraft.ttf#Minecraft" TextOptions.TextFormattingMode="Display" Margin="0,0,0,2"/>
+
+                    <!-- Weiße Überschrift mit Schatten für perfekte Lesbarkeit -->
+                    <TextBlock Text="SERVER HELFER" FontSize="32" Foreground="White"
+           FontFamily="./Minecraft.ttf#Minecraft" TextOptions.TextFormattingMode="Display" Margin="0,-5,0,0">
+                        <TextBlock.Effect>
+                            <!-- Der Schatten: Schwarz, leicht nach unten rechts versetzt, scharf gezeichnet -->
+                            <DropShadowEffect Color="Black" Direction="315" ShadowDepth="3" BlurRadius="0" Opacity="1.0"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock Text="Erstelle deinen eigenen PaperMC-Server in Sekunden." FontSize="12" Foreground="#AAAAAA" Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <!-- Formular-Box (Card) -->
+                <Border Grid.Column="0" VerticalAlignment="Center" Background="#E61E1E1E" CornerRadius="4" BorderBrush="#333333" BorderThickness="1" Padding="25">
+                    <StackPanel>
+                        <!-- Server Name -->
+                        <TextBlock Text="SERVER NAME" FontSize="11" FontWeight="Bold" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                        <ui:TextBox x:Name="TxtServerName" PlaceholderText="z.B. MeinServer" Margin="0,0,0,15" Height="40" FontSize="14" Background="#2B2B2B" BorderBrush="#444444"/>
+
+                        <!-- RAM & Version nebeneinander (spart Platz) -->
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="ARBEITSSPEICHER" FontSize="11" FontWeight="Bold" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="ComboRam" Height="40" FontSize="14" Background="#2B2B2B" Foreground="White" BorderBrush="#444444">
+                                    <ComboBoxItem Content="2GB"/>
+                                    <ComboBoxItem Content="4GB"/>
+                                    <ComboBoxItem Content="8GB" IsSelected="True"/>
+                                    <ComboBoxItem Content="16GB"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="VERSION" FontSize="11" FontWeight="Bold" Foreground="#AAAAAA" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="ComboVersion" Height="40" FontSize="14" Background="#2B2B2B" Foreground="White" BorderBrush="#444444"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Der authentische Minecraft Launcher Button -->
+                        <ui:Button x:Name="BtnErstellen" Content="SERVER ERSTELLEN" 
+           Height="55" Width="320" 
+           HorizontalAlignment="Center" 
+           FontSize="18" FontWeight="Normal" FontFamily="./Minecraft.ttf#Minecraft"
+           TextOptions.TextFormattingMode="Display"
+           Background="#3C8527" Foreground="White" 
+           BorderBrush="#000000" BorderThickness="2,2,2,4"
+           CornerRadius="0" Margin="0,15,0,0"
+           Click="BtnErstellen_Click">
+                            <ui:Button.Resources>
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#4CAF50"/>
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#285c19"/>
+                            </ui:Button.Resources>
+                        </ui:Button>
+
+                        <!-- Status & Fortschritt -->
+                        <TextBlock x:Name="TxtStatus" Text="Bereit" Foreground="#888888" Margin="0,15,0,5" HorizontalAlignment="Center" FontSize="12"/>
+                        <ProgressBar x:Name="ProgressBar" Height="8" Visibility="Collapsed" Foreground="#3C8527" Background="#111111" BorderThickness="0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Footer (dunkler abgesetzt, wie im Launcher) -->
+            <Border Grid.Row="2" Background="#E6111111" Padding="20,12">
+                <Grid>
+                    <TextBlock Text="© 2026 PhilipGamer" Foreground="#666666" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="11"/>
+                    <ui:Button Content="Lizenz (MIT)" Appearance="Transparent" Foreground="#888888" Click="Link_Click" HorizontalAlignment="Right" Padding="0" FontSize="11"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
