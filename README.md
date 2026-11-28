@@ -1,7 +1,7 @@
-![Version](https://img.shields.io/badge/Version-0.2.3-black)
+![Version](https://img.shields.io/badge/Version-1.0.0-black)
 ![Language](https://img.shields.io/badge/Language-C%23-blue)
 ![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)
-# 🛠️ Minecraft Server Helfer | V0.2.3
+# 🛠️ Minecraft Server Helfer | V1.0.0
 
 **Minecraft Server helfer** ist mein selbst geschriebener Code. Es ist nichts Weltbewegendes, hilft dir aber dabei, einen Minecraft-Server ganz einfach zu erstellen.
 
